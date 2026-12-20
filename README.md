@@ -46,7 +46,7 @@ location /christmas/ {
     gzip on;
     gzip_types text/html application/javascript text/css model/gltf-binary;
 
-    location ~* \.(js|css|glb|webp|woff2|mp3)$ {
+    location ~* \.(js|css|glb|webp|woff2|mp3|bin)$ {
         expires 30d;
         add_header Cache-Control "public, immutable";
     }
