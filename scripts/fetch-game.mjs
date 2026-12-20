@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 
-const version = 'v1.1.0';
-const sha256 = '773be0563083e2e1eb2ece0eb864234980bdb69442603e12cb53c84220cb011f';
+const version = 'v1.1.1';
+const sha256 = '4e7f12bfaa6e354c615ef8e3414d84f05de17bc21a1c697cab9500cfc6029b59';
 const url = `https://github.com/Keikiwa/christmas-game-web/releases/download/${version}/christmas-game-web.zip`;
 const cache = new URL(`../node_modules/.cache/christmas-${sha256}.zip`, import.meta.url);
 const output = new URL('../public/game/', import.meta.url);
