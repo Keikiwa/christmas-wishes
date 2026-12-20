@@ -421,6 +421,10 @@ export class LetterCard {
         <button type="button" class="book-cta-btn book-cta-btn--gold" data-action="open-wish">${keepsake('lantern')}放飞星愿灯</button>
       </div>
       ${wishHtml}
+      ${import.meta.env.MODE !== 'single' ? `
+        <a class="book-cta-btn game-link" href="./game/index.html#card">
+          ${keepsake('star')}玩一场圣诞冒险 · 这一枝还有位置
+        </a>` : ''}
     `;
 
     this._bodyEl.querySelectorAll('[data-gift]').forEach(btn=>btn.onclick=()=>{

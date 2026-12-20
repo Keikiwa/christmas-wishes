@@ -29,6 +29,12 @@ npm run build:single
 npm run preview
 ```
 
+## 圣诞冒险
+
+展开贺卡后，从控制栏「圣诞冒险」或「礼物」页进入《这一枝还有位置》。游戏只在进入后加载，首次约 22 MB，需要 WebGL 2 和支持流式解压的浏览器。手机请横屏游玩。左上角可返回水晶球。
+
+使用 Node.js 20 或更新版本。`npm run dev` 和 `npm run build` 会先执行 `scripts/fetch-game.mjs`，从 [GitHub Releases](https://github.com/Keikiwa/christmas-game-web/releases) 下载指定版本、验证 SHA-256 并解压到 `public/game/`。首次需要联网，后续复用 `node_modules/.cache/` 中校验通过的压缩包。升级或回滚时同步修改脚本里的 `version` 和 `sha256`。离线单文件模式不包含游戏。
+
 ## 服务器部署（Nginx 示例）
 
 将 `npm run build` 生成的 `dist/` 上传至服务器目录（如 `/var/www/christmas`），支持挂在根路径或任意子路径（已配置 `base: './'`）：

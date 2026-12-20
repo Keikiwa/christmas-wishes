@@ -59,6 +59,7 @@ export class ControlBar {
           <button type="button" class="dock-btn" data-action="snow-burst">${controls.letItSnow}</button>
           <button type="button" class="dock-btn" data-action="cycle-mood">氛围：${MOODS[0].label}</button>
           <button type="button" class="dock-btn dock-btn--accent" data-action="open-wish">许下心愿</button>
+          ${import.meta.env.MODE !== 'single' ? '<a class="dock-btn game-link" href="./game/index.html#card" title="这一枝还有位置">圣诞冒险</a>' : ''}
           <button type="button" class="dock-btn" data-action="replay">${controls.replay}</button>
         </div>
       </div>
