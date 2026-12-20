@@ -277,11 +277,6 @@ function bootstrap() {
   });
   sceneManager.mountIfNeeded();
   // 浏览器无法从往返缓存恢复时，跳过开场，保留贺卡原地址和定制参数。
-  document.addEventListener('click', event => {
-    if (event.target.closest('a.game-link') && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
-      history.replaceState({ ...history.state, fromGame: true }, '');
-    }
-  });
   window.addEventListener('pageshow', () => {
     if (!history.state?.fromGame) return;
     history.replaceState({ ...history.state, fromGame: false }, '');

@@ -106,6 +106,9 @@ export class LetterCard {
           aria-selected="${idx === 0 ? 'true' : 'false'}"
           data-book-tab="${idx}"
         >${ch.label}</button>
+        ${ch.id === 'letter' && import.meta.env.MODE !== 'single' ? `
+          <button type="button" class="book-tab" role="tab" aria-selected="false"
+            title="进入《这一枝还有位置》" data-game>游戏</button>` : ''}
       `
     ).join('');
 
@@ -144,6 +147,11 @@ export class LetterCard {
     this._prevBtn = this._el.querySelector('[data-book-nav="prev"]');
     this._nextBtn = this._el.querySelector('[data-book-nav="next"]');
 
+    // 游戏直接打开独立页面，不占用手账页码。
+    this._el.querySelector('[data-game]')?.addEventListener('click', () => {
+      history.replaceState({ ...history.state, fromGame: true }, '');
+      location.assign('./game/index.html#card');
+    });
     this._el.querySelectorAll('[data-book-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.turnToPage(Number(btn.dataset.bookTab));
@@ -421,10 +429,6 @@ export class LetterCard {
         <button type="button" class="book-cta-btn book-cta-btn--gold" data-action="open-wish">${keepsake('lantern')}放飞星愿灯</button>
       </div>
       ${wishHtml}
-      ${import.meta.env.MODE !== 'single' ? `
-        <a class="book-cta-btn game-link" href="./game/index.html#card">
-          ${keepsake('star')}玩一场圣诞冒险 · 这一枝还有位置
-        </a>` : ''}
     `;
 
     this._bodyEl.querySelectorAll('[data-gift]').forEach(btn=>btn.onclick=()=>{
