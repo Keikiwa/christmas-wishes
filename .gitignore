@@ -1,0 +1,24 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+preview.html
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+.env.local
+
+# Blender backup & raw/uncompressed source assets (kept locally, excluded from Git)
+*.blend1
+assets/models/*.blend
+assets/models/winter_globe.glb
+assets/models/snowglobe_craft.glb
+assets/illustrations/winter-engraving-sheet.png
+
+# Root preview screenshots
+/*.png
+/*.jpg

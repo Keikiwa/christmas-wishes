@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>2026 · 圣诞来信 · 3D 玻璃水晶球贺卡</title>
+    <link rel="stylesheet" href="./src/styles/theme.css" />
+    <link rel="stylesheet" href="./src/styles/cover.css" />
+    <link rel="stylesheet" href="./src/styles/modal-editor.css" />
+  </head>
+  <body data-stage="cover">
+    <!-- 2.5D 远景层 (Layer 1 · 0.6x 视差)：冬夜壁炉书房与胡桃木桌面 -->
+    <div class="parallax-backdrop" aria-hidden="true">
+      <img
+        class="parallax-backdrop__img"
+        src="./assets/layers/study-backdrop.webp"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="parallax-backdrop__vignette"></div>
+      <div class="film-grain-overlay"></div>
+    </div>
+
+    <!-- 2.5D 中景书桌实景层 (Layer 2 · 1.4x 视差)：左侧古董书烛台 + 右侧复古红茶怀表 -->
+    <div class="parallax-midground" aria-hidden="true">
+      <img class="parallax-midground__img parallax-midground__img--left" src="./assets/layers/mid-left-props.webp" alt="" loading="lazy" decoding="async" />
+      <img class="parallax-midground__img parallax-midground__img--right" src="./assets/layers/mid-right-props.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <!-- 2.5D 氛围微光粒子层 (Layer 5 · 3.0x 视差) -->
+    <div id="ambient-particles" class="ambient-particles" aria-hidden="true"></div>
+
+    <!-- 单一连续一镜到底 3D 交互舞台（彻底告别平面切页） -->
+    <main id="scene-layer" class="layer layer-scene is-cover-mode" aria-label="3D 圣诞水晶球贺卡">
+      <header class="scene-topbar" aria-hidden="true">
+        <div class="scene-topbar__brand">
+          <span class="scene-topbar__monogram">❄</span>
+          <span class="scene-topbar__label">冬日来信 · 圣诞珍藏</span>
+        </div>
+        <span class="scene-topbar__year" id="topbar-year-label">CHRISTMAS · 2026</span>
+      </header>
+
+      <div class="scene-layout">
+        <!-- 全程活跃的 3D 透明舞台：开场承载 3D 火漆信封+合拢宝球，拆信后原地绽放水晶球 -->
+        <div class="globe-stage" id="globe-stage">
+          <canvas id="globe-canvas" class="globe-canvas" aria-label="可互动的 3D 圣诞来信与玻璃水晶球"></canvas>
+          <div id="globe-placeholder" class="globe-placeholder">
+            <div class="globe-placeholder__orb" aria-hidden="true"></div>
+            <p class="globe-placeholder__title">正在点亮冬夜书房…</p>
+          </div>
+          <p id="scene-guide-hint" class="scene-guide-hint" aria-live="polite"></p>
+          <div class="rail-controls" hidden>
+            <button type="button" data-rail="cab">切到驾驶室</button>
+            <button type="button" data-rail="ride">下车</button>
+          </div>
+        </div>
+
+        <!-- 旁侧 3D 倾角奶油祝福信笺（拆信展开后优雅滑入） -->
+        <aside id="letter-container" class="letter-container" aria-label="圣诞祝福信纸"></aside>
+      </div>
+
+      <!-- 开场底部极简地平线引导（仅在 3D 火漆待拆时浮现，不遮挡 3D 信封） -->
+      <section id="cover-layer" class="cover-horizon" aria-label="拆开圣诞来信"></section>
+      <button type="button" id="skip-intro" class="skip-intro">跳过开场 ›</button>
+
+      <!-- 一体化悬浮磨砂分段控制栏 -->
+      <nav id="control-bar" class="control-bar" aria-label="水晶球互动控制栏"></nav>
+
+      <!-- 右下角复古旋转黑胶点歌台（4 首纯钢琴圣诞曲目自由切换） -->
+      <div id="vinyl-jukebox" class="vinyl-jukebox-host" aria-label="圣诞纯音乐点歌台"></div>
+    </main>
+
+    <!-- 2.5D 前景遮挡视差层：Nano Banana 3 透明松枝红果与微光散景（2.5x 反向景深位移） -->
+    <div class="parallax-foreground" aria-hidden="true">
+      <img class="parallax-foreground__img" src="./assets/layers/foreground-foliage.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <!-- 照片零闪图金光翻牌原生 <dialog> 挂载点 -->
+    <div id="photo-modal-layer" class="layer-modal-host"></div>
+
+    <!-- 圣诞星愿灯许愿原生 <dialog> 挂载点 -->
+    <div id="wish-modal-layer" class="layer-modal-host"></div>
+
+    <!-- 隐藏式本地定制面板 (?edit=1 或 Ctrl+Shift+E) -->
+    <aside id="local-editor-layer" class="local-editor-layer is-hidden" aria-label="本地定制面板"></aside>
+
+    <!-- 降级与提示层 -->
+    <div id="fallback-layer" class="fallback-layer" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
