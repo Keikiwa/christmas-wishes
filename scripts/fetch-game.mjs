@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 
-const version = 'v1.0.1';
-const sha256 = '82f2e658ec71e48c2b5dbf03436896116618e9fb9c2fc6e0c21dedfb7fc15042';
+const version = 'v1.1.0';
+const sha256 = '773be0563083e2e1eb2ece0eb864234980bdb69442603e12cb53c84220cb011f';
 const url = `https://github.com/Keikiwa/christmas-game-web/releases/download/${version}/christmas-game-web.zip`;
 const cache = new URL(`../node_modules/.cache/christmas-${sha256}.zip`, import.meta.url);
 const output = new URL('../public/game/', import.meta.url);
@@ -21,8 +21,19 @@ if (!zip || !matches(zip)) {
 }
 
 const files = unzipSync(zip);
-for (const file of ['index.html', 'index.js', 'index.wasm.bin', 'index.pck.bin']) {
+for (const file of ['index.html', 'index.js']) {
   if (!files[file]?.length) throw new Error(`游戏包缺少 ${file}`);
+}
+// 新版按内容散列分片，保留旧版整包校验以便回滚。
+const chunks = Object.keys(files).filter(name => /^[a-f0-9]{64}\.bin$/.test(name));
+if (chunks.length) {
+  for (const name of chunks) {
+    if (createHash('sha256').update(files[name]).digest('hex') + '.bin' !== name) {
+      throw new Error(`游戏分片校验失败：${name}`);
+    }
+  }
+} else if (!files['index.wasm.bin']?.length || !files['index.pck.bin']?.length) {
+  throw new Error('游戏包缺少引擎或数据');
 }
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
