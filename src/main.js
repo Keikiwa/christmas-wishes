@@ -276,6 +276,12 @@ function bootstrap() {
     imagePreloader.prefetchAll(nextConfig.photos);
   });
   sceneManager.mountIfNeeded();
+  // 浏览器无法从往返缓存恢复时，跳过开场，保留贺卡原地址和定制参数。
+  window.addEventListener('pageshow', () => {
+    if (!history.state?.fromGame) return;
+    history.replaceState({ ...history.state, fromGame: false }, '');
+    if (stateMachine.current === CARD_STATES.COVER) document.getElementById('skip-intro').click();
+  });
 }
 
 bootstrap();

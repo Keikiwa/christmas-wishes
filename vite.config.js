@@ -44,6 +44,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: './',
+    publicDir: isSingleFile ? false : 'public',
     assetsInclude: ['**/*.glb'],
     plugins: [
       ...(isSingleFile ? [viteSingleFile()] : []),
